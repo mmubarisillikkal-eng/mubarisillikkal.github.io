@@ -1,0 +1,26 @@
+/* Hero letters */
+.ch-w{display:inline-block;white-space:nowrap;perspective:600px}
+ch-c{display:inline-block;pointer-events:auto;transform-origin:50% 100%;transition:transform .9s var(--ease) calc(var(--i)*35ms),opacity .6s calc(var(--i)*35ms),color .3s,translate .4s var(--ease)}
+.js body:not(.go) ch-c{opacity:0;transform:translateY(.7em) rotateX(-95deg)}
+ch-c:hover{color:var(--blue);translate:0 -.08em;transition-delay:0s}
+.js .hero-title.reveal{opacity:1;translate:0}
+/* Heading word masks */
+w-m{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .16em;margin:0 -.08em -.16em}
+w-i{display:inline-block;transform:translateY(120%) skewY(9deg);transition:transform 1.2s var(--ease) calc(var(--i)*80ms)}
+h2.in w-i{transform:none}
+.big-statement w-i{transform:none;opacity:.12;transition:opacity .3s}.big-statement w-i.in{opacity:1}
+/* Speed marquee */
+.belt{overflow:hidden;padding:5vh 0;rotate:-3deg;scale:1.04;border-block:1px solid var(--rule)}
+.belt div{width:max-content;white-space:nowrap;font-size:clamp(48px,9vw,140px);font-weight:700;letter-spacing:-.05em;line-height:1.1}
+.belt span{padding-right:.5em}.belt span:nth-child(even){color:transparent;-webkit-text-stroke:1px var(--ink)}
+/* Skill rows fill */
+.skill-card{position:relative;isolation:isolate}
+.skill-card:before{content:"";position:absolute;inset:0 calc(var(--pad)*-1);background:var(--blue);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
+@media(hover:hover){.skill-card:hover{color:#000}.skill-card:hover:before{transform:scaleY(1)}.skill-card:hover :is(h3,p,.card-top){color:#000}.skill-card:hover .tags span{border-color:#000}}
+/* Experience conveyor */
+.pin{position:relative}.pin>.rail{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden;margin:0 calc(var(--pad)*-1)}
+.rail .timeline{display:flex;gap:24px;margin:0;padding:0 var(--pad);will-change:transform}
+.rail .timeline-item{display:block;flex:0 0 min(560px,70vw);min-height:min(420px,70vh);border:1px solid var(--rule);border-radius:22px;padding:36px;background:#0d0d10}
+.rail .timeline-date{margin-bottom:36px}.rail h3{font-size:clamp(26px,2.6vw,40px)}
+.project{transform-origin:50% 0}
+.dot{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:90;transition:scale .35s var(--ease)}.dot.big{scale:5}
